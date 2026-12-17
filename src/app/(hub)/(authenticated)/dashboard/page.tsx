@@ -1,3 +1,4 @@
+import { DashboardGames } from '@components/dashboard/dashboard-games';
 import { GameCTA } from '@components/dashboard/game-cta';
 import { PageGreeting } from '@components/dashboard/page-greeting';
 import { Container } from '@components/layout/container';
@@ -16,6 +17,7 @@ const Page: React.FC = () => (
     <Container>
       <PageGreeting />
       <GameCTA />
+      <DashboardGames />
     </Container>
   </Main>
 );
