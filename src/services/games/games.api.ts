@@ -1,6 +1,7 @@
 import requester, { client } from '@lib/requester';
 import { PLAYER_TOKEN_HEADER } from '@tokenizer/shared/constants/games.constants';
 import type {
+  AbandonGameSessionResponse,
   ClaimSeatData,
   ClaimSeatResponse,
   CloseGameSessionResponse,
@@ -10,6 +11,8 @@ import type {
   DeclareWinnersResponse,
   JoinByCodeResponse,
   ListGameModesResponse,
+  ListMyGamesQuery,
+  ListMyGamesResponse,
   ResolveRoundData,
   ResolveRoundResponse,
   RetrieveGameSessionResponse,
@@ -39,6 +42,12 @@ export const createGame = async (data: CreateGameSessionData) =>
 
 export const listGameModes = async () =>
   requester().get<ListGameModesResponse>(`${BASE_URL}/modes`);
+
+export const listMyGames = async (query: Partial<ListMyGamesQuery> = {}) =>
+  requester().get<ListMyGamesResponse>(`${BASE_URL}/mine`, { params: query });
+
+export const abandonGame = async (uuid: string) =>
+  requester().post<AbandonGameSessionResponse>(`${BASE_URL}/${uuid}/abandon`);
 
 export const retrieveGame = async (uuid: string) =>
   requester().get<RetrieveGameSessionResponse>(`${BASE_URL}/${uuid}`);

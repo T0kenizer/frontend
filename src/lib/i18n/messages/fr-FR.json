@@ -404,7 +404,87 @@
       "description": "Créez une table, distribuez les cartes d'un geste et diffusez la partie sur votre télé. Chaque joueur gère ses mises depuis son téléphone.",
       "start": "Lancer une partie",
       "join": "Rejoindre avec un code"
+    },
+    "recent": {
+      "title": "Parties récentes",
+      "history": "Tout l'historique"
+    },
+    "current": {
+      "title": "En cours",
+      "status": {
+        "RUNNING": "En direct",
+        "LOBBY": "En attente de joueurs"
+      },
+      "players": "{count} / {seats} joueurs",
+      "resume": "Reprendre la partie"
     }
+  },
+  "Games": {
+    "title": "Mes parties",
+    "description": "Les tables que vous animez et celles où vous avez une place.",
+    "tabs": {
+      "active": "En cours",
+      "ended": "Terminées",
+      "all": "Toutes"
+    },
+    "tabsLabel": "Parties par statut",
+    "metaTitles": {
+      "ACTIVE": "Parties en cours",
+      "ENDED": "Parties terminées",
+      "ALL": "Toutes les parties"
+    },
+    "status": {
+      "LOBBY": "En attente",
+      "RUNNING": "En cours",
+      "FINISHED": "Terminée",
+      "ABANDONED": "Abandonnée"
+    },
+    "role": {
+      "owner": "Hôte",
+      "player": "Joueur"
+    },
+    "columns": {
+      "name": "Table",
+      "status": "Statut",
+      "players": "Joueurs",
+      "lastPlayed": "Dernière partie",
+      "endedAt": "Fin",
+      "actions": "Actions"
+    },
+    "actions": {
+      "play": "Jouer",
+      "menu": "Actions pour « {name} »"
+    },
+    "players": {
+      "label": "{count} sièges pris sur {seats}",
+      "labelWithNames": "{count} sièges pris sur {seats} : {names}",
+      "free": "{name} (siège libre)"
+    },
+    "abandon": {
+      "trigger": "Abandonner",
+      "title": "Abandonner « {name} » ?",
+      "description": "La partie se termine pour toute la table et ne pourra pas être reprise. Elle libère une place pour une nouvelle partie.",
+      "keep": "Continuer à jouer",
+      "confirm": "Abandonner la partie",
+      "success": "« {name} » a été abandonnée"
+    },
+    "quota": {
+      "used": "{count} parties en jeu sur {max}",
+      "full": "La limite de votre offre est atteinte : terminez ou abandonnez une partie pour en lancer une autre.",
+      "create": "Nouvelle partie",
+      "upgrade": "Passer à l'offre supérieure"
+    },
+    "empty": {
+      "activeTitle": "Aucune partie en jeu",
+      "activeDescription": "Lancez une table, ou rejoignez-en une avec un code.",
+      "endedTitle": "Aucune partie pour l'instant",
+      "endedDescription": "Les parties terminées et abandonnées apparaîtront ici.",
+      "allTitle": "Aucune partie pour l'instant",
+      "allDescription": "Lancez une table, ou rejoignez-en une avec un code : elle apparaîtra ici."
+    },
+    "loading": "Chargement de vos parties",
+    "loadError": "Impossible de charger vos parties.",
+    "retry": "Réessayer"
   },
   "Admin": {
     "metaTitle": "Administration"

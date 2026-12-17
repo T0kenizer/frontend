@@ -24,3 +24,9 @@ Rules:
 - Never hand-write a component that shadcn already provides.
 - Customization (styles, variants, behaviour) happens by editing the generated file in `src/components/ui/`, not by creating a parallel component next to it.
 - Never import a UI primitive from anywhere other than `src/components/ui/`.
+
+## Lists
+
+- A paginated list endpoint takes `offset`/`limit`, and `sort`/`order` when it can be sorted (`listQuerySchema` in `@tokenizer/shared`). The server sorts: `DataTable` only shows the order and asks for another one through `sorting` / `onSortingChange` (a `ListSort`).
+- A column is sortable only if it opts in with `enableSorting: true`, and its id must then be one of the endpoint's sort fields. Dates usually take `sortDescFirst: true`.
+- Start from the list's default sort constant (e.g. `LIST_GAMES_DEFAULT_SORT`) so the header shows the order the server applies, and reset `offset` to 0 when the sort changes.
