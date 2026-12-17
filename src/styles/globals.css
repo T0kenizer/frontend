@@ -481,6 +481,8 @@
     --chip-rim: var(--primary);
     --chip-rim-stripe: var(--color-chalk);
     --chip-rim-width: 6px;
+    --chip-rim-dash: 3px;
+    --chip-rim-gap: 10px;
 
     position: relative;
     border: var(--chip-rim-width) solid var(--chip-rim);
@@ -495,26 +497,30 @@
     background:
       repeating-linear-gradient(
           90deg,
-          var(--chip-rim-stripe) 0 3px,
-          transparent 3px 13px
+          var(--chip-rim-stripe) 0 var(--chip-rim-dash),
+          transparent var(--chip-rim-dash)
+            calc(var(--chip-rim-dash) + var(--chip-rim-gap))
         )
         top center / 100% var(--chip-rim-width) no-repeat,
       repeating-linear-gradient(
           90deg,
-          var(--chip-rim-stripe) 0 3px,
-          transparent 3px 13px
+          var(--chip-rim-stripe) 0 var(--chip-rim-dash),
+          transparent var(--chip-rim-dash)
+            calc(var(--chip-rim-dash) + var(--chip-rim-gap))
         )
         bottom center / 100% var(--chip-rim-width) no-repeat,
       repeating-linear-gradient(
           0deg,
-          var(--chip-rim-stripe) 0 3px,
-          transparent 3px 13px
+          var(--chip-rim-stripe) 0 var(--chip-rim-dash),
+          transparent var(--chip-rim-dash)
+            calc(var(--chip-rim-dash) + var(--chip-rim-gap))
         )
         left center / var(--chip-rim-width) 100% no-repeat,
       repeating-linear-gradient(
           0deg,
-          var(--chip-rim-stripe) 0 3px,
-          transparent 3px 13px
+          var(--chip-rim-stripe) 0 var(--chip-rim-dash),
+          transparent var(--chip-rim-dash)
+            calc(var(--chip-rim-dash) + var(--chip-rim-gap))
         )
         right center / var(--chip-rim-width) 100% no-repeat;
   }
