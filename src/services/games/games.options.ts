@@ -3,22 +3,32 @@ import type { RequesterError } from '@lib/requester';
 import * as API from '@services/games/games.api';
 import { writePlayerToken } from '@services/games/games.tokens';
 import { mutationOptions, queryOptions } from '@tanstack/react-query';
-import { JOIN_CODE_REGEX } from '@tokenizer/shared/constants/games.constants';
-import type {
-  ClaimSeatData,
-  ClaimSeatResponse,
-  CreateGameSessionData,
-  CreateGameSessionResponse,
-  JoinByCodeResponse,
-  ListGameModesResponse,
-  RetrieveGameSessionResponse,
-  RetrieveRoomByCodeResponse,
+import {
+  JOIN_CODE_REGEX,
+  LIST_GAMES_DEFAULT_LIMIT,
+  LIST_GAMES_DEFAULT_SORT,
+} from '@tokenizer/shared/constants/games.constants';
+import {
+  type AbandonGameSessionResponse,
+  type ClaimSeatData,
+  type ClaimSeatResponse,
+  type CreateGameSessionData,
+  type CreateGameSessionResponse,
+  GameListScope,
+  type JoinByCodeResponse,
+  type ListGameModesResponse,
+  type ListMyGamesQuery,
+  type ListMyGamesResponse,
+  type RetrieveGameSessionResponse,
+  type RetrieveRoomByCodeResponse,
 } from '@tokenizer/shared/types';
 
 export const GAMES_QUERY_KEYS = {
   retrieve: (uuid: string) => ['games', 'retrieve', uuid] as const,
   roomByCode: (code: string) => ['games', 'roomByCode', code] as const,
   modes: () => ['games', 'modes'] as const,
+  mine: () => ['games', 'mine'] as const,
+  listMine: (query: ListMyGamesQuery) => ['games', 'mine', query] as const,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 } as const satisfies Record<string, (...args: any[]) => readonly any[]>;
 
@@ -26,6 +36,7 @@ export const GAMES_MUTATION_KEYS = {
   create: () => ['games', 'create'] as const,
   join: () => ['games', 'join'] as const,
   joinByCode: () => ['games', 'joinByCode'] as const,
+  abandon: () => ['games', 'abandon'] as const,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 } as const satisfies Record<string, (...args: any[]) => readonly any[]>;
 
@@ -65,6 +76,33 @@ export const listGameModesOptions = () =>
     gcTime: Infinity,
   });
 
+/** The games the user owns or holds a seat in, and the quota they use. */
+export const listMyGamesOptions = ({
+  scope = GameListScope.Active,
+  offset = 0,
+  limit = LIST_GAMES_DEFAULT_LIMIT,
+  sort = LIST_GAMES_DEFAULT_SORT.sort,
+  order = LIST_GAMES_DEFAULT_SORT.order,
+}: Partial<ListMyGamesQuery> = {}) => {
+  const query = { scope, offset, limit, sort, order };
+
+  return queryOptions<ListMyGamesResponse, RequesterError>({
+    queryKey: GAMES_QUERY_KEYS.listMine(query),
+    queryFn: () => API.listMyGames(query),
+  });
+};
+
+/** Ends a game for good, freeing its place in the plan's quota. */
+export const abandonGameOptions = () =>
+  mutationOptions<AbandonGameSessionResponse, RequesterError, string>({
+    mutationKey: GAMES_MUTATION_KEYS.abandon(),
+    mutationFn: (uuid) => API.abandonGame(uuid),
+    onSuccess: () =>
+      getQueryClient().invalidateQueries({
+        queryKey: GAMES_QUERY_KEYS.mine(),
+      }),
+  });
+
 export const createGameOptions = () =>
   mutationOptions<
     CreateGameSessionResponse,
@@ -80,6 +118,9 @@ export const createGameOptions = () =>
         GAMES_QUERY_KEYS.retrieve(result.snapshot.id),
         result.snapshot,
       );
+      void getQueryClient().invalidateQueries({
+        queryKey: GAMES_QUERY_KEYS.mine(),
+      });
     },
   });
 
