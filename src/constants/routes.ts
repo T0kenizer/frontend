@@ -56,6 +56,10 @@ const LANDING_ROUTE = (section?: LandingSection) =>
 const PRICING_ROUTE = () => '/pricing';
 const DASHBOARD_ROUTE = () => '/dashboard';
 
+const GAMES_ROUTE = () => '/games';
+GAMES_ROUTE.active = () => '/games/active';
+GAMES_ROUTE.ended = () => '/games/ended';
+
 const LEGAL_ROUTE = (document: LegalDocument) => `/${document}`;
 
 const HOME_ROUTE = (isAuthenticated: boolean) =>
@@ -71,6 +75,8 @@ const ROUTES = {
   legal: LEGAL_ROUTE,
 
   dashboard: DASHBOARD_ROUTE,
+
+  games: GAMES_ROUTE,
 
   auth: AUTH_ROUTES,
 

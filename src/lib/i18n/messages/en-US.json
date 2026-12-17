@@ -404,7 +404,87 @@
       "description": "Create a table, deal the cards with a swipe, and cast the game to your TV. Each player manages their bets from their phone.",
       "start": "Start a game",
       "join": "Join with a code"
+    },
+    "recent": {
+      "title": "Recent games",
+      "history": "Full history"
+    },
+    "current": {
+      "title": "In progress",
+      "status": {
+        "RUNNING": "Live",
+        "LOBBY": "Waiting for players"
+      },
+      "players": "{count} / {seats} players",
+      "resume": "Resume the game"
     }
+  },
+  "Games": {
+    "title": "My games",
+    "description": "The tables you host and the ones you hold a seat at.",
+    "tabs": {
+      "active": "Active",
+      "ended": "Ended",
+      "all": "All"
+    },
+    "tabsLabel": "Games by status",
+    "metaTitles": {
+      "ACTIVE": "Active games",
+      "ENDED": "Ended games",
+      "ALL": "All games"
+    },
+    "status": {
+      "LOBBY": "Waiting",
+      "RUNNING": "In progress",
+      "FINISHED": "Finished",
+      "ABANDONED": "Abandoned"
+    },
+    "role": {
+      "owner": "Host",
+      "player": "Player"
+    },
+    "columns": {
+      "name": "Table",
+      "status": "Status",
+      "players": "Players",
+      "lastPlayed": "Last played",
+      "endedAt": "Ended",
+      "actions": "Actions"
+    },
+    "actions": {
+      "play": "Play",
+      "menu": "Actions for “{name}”"
+    },
+    "players": {
+      "label": "{count} of {seats} seats taken",
+      "labelWithNames": "{count} of {seats} seats taken: {names}",
+      "free": "{name} (free seat)"
+    },
+    "abandon": {
+      "trigger": "Abandon",
+      "title": "Abandon “{name}”?",
+      "description": "The game ends for everyone at the table and cannot be resumed. It frees a place for a new game.",
+      "keep": "Keep playing",
+      "confirm": "Abandon the game",
+      "success": "“{name}” was abandoned"
+    },
+    "quota": {
+      "used": "{count} of {max} games in play",
+      "full": "Your plan's limit is reached: finish or abandon a game to start another.",
+      "create": "New game",
+      "upgrade": "Upgrade"
+    },
+    "empty": {
+      "activeTitle": "No game in play",
+      "activeDescription": "Start a table, or join one with a code.",
+      "endedTitle": "No game yet",
+      "endedDescription": "Finished and abandoned games will show up here.",
+      "allTitle": "No game yet",
+      "allDescription": "Start a table, or join one with a code: it will show up here."
+    },
+    "loading": "Loading your games",
+    "loadError": "Your games could not be loaded.",
+    "retry": "Retry"
   },
   "Admin": {
     "metaTitle": "Admin"
