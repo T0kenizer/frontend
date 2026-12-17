@@ -59,9 +59,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ ...props }) => {
               items: [
                 {
                   label: t('items.games'),
-                  href: ROUTES.dashboard(),
+                  href: ROUTES.games(),
                   renderIcon: () => <CircleDot />,
-                  isLocked: true,
+                  isActive: (pathname) => pathname.startsWith(ROUTES.games()),
                 },
                 {
                   label: t('items.statistics'),
